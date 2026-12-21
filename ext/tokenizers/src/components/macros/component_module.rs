@@ -54,6 +54,19 @@ macro_rules! component_module {
         }
 
         pub use classes::{$kind, $($sequence,)? $($class),*};
+
+        use magnus::{Ruby, RModule, prelude::*};
+        use crate::RbResult;
+
+        pub fn init(tokenizers: &RModule) -> RbResult<()> {
+            let ruby = Ruby::get_with(tokenizers.as_value());
+            let module = tokenizers.define_module($ruby_module)?;
+            $(
+                module.define_class(stringify!($class), ruby.class_object())?;
+            )*
+
+            Ok(())
+        }
     };
 }
 

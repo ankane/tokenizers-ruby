@@ -91,5 +91,7 @@ fn init(ruby: &Ruby) -> RbResult<()> {
     let class = decoders.define_class("DecodeStream", ruby.class_object())?;
     class.define_method("step", method!(DecodeStream::step, 1))?;
 
+    crate::components::decoders::init(&module)?;
+
     Ok(())
 }
