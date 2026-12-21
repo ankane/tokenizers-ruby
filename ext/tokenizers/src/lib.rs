@@ -1,5 +1,6 @@
 mod compiled;
 mod encoding;
+mod error;
 mod input;
 mod type_hints;
 

@@ -7,6 +7,7 @@ use tk::pipeline::EncodeOptions;
 
 use crate::RbResult;
 use crate::encoding::Encoding;
+use crate::error::err;
 use crate::input::RbInput;
 use crate::type_hints::TokenIds;
 
@@ -43,7 +44,7 @@ impl CompiledTokenizer {
         _add_special_tokens: bool,
     ) -> RbResult<Encoding> {
         let options = pipeline::EncodeOptions::default();
-        let encoding = self.encode_one(input, &options).unwrap();
+        let encoding = self.encode_one(input, &options).map_err(err)?;
         Ok(Encoding::from(encoding))
     }
 
