@@ -1,3 +1,4 @@
+mod added_token;
 mod compiled;
 mod encoding;
 mod error;
@@ -6,6 +7,7 @@ mod type_hints;
 
 use magnus::{Error, Ruby, function, method, prelude::*};
 
+use crate::added_token::AddedToken;
 use crate::compiled::CompiledTokenizer;
 use crate::encoding::Encoding;
 
@@ -14,6 +16,9 @@ type RbResult<T> = Result<T, Error>;
 #[magnus::init(name = "tokenizers")]
 fn init(ruby: &Ruby) -> RbResult<()> {
     let module = ruby.define_module("Tokenizers")?;
+
+    let class = module.define_class("AddedToken", ruby.class_object())?;
+    class.define_singleton_method("_new", function!(AddedToken::new, 7))?;
 
     let class = module.define_class("Encoding", ruby.class_object())?;
     class.define_method("ids", method!(Encoding::ids, 0))?;
@@ -24,7 +29,10 @@ fn init(ruby: &Ruby) -> RbResult<()> {
     class.define_method("_tokenize", method!(CompiledTokenizer::tokenize, 5))?;
     class.define_method("_encode_batch", method!(CompiledTokenizer::encode_batch, 5))?;
     class.define_method("_decode", method!(CompiledTokenizer::decode, 2))?;
-    class.define_method("_decode_tokens", method!(CompiledTokenizer::decode_tokens, 2))?;
+    class.define_method(
+        "_decode_tokens",
+        method!(CompiledTokenizer::decode_tokens, 2),
+    )?;
     class.define_method("_vocab", method!(CompiledTokenizer::get_vocab, 1))?;
     class.define_method("_vocab_size", method!(CompiledTokenizer::get_vocab_size, 1))?;
     class.define_method("token_to_id", method!(CompiledTokenizer::token_to_id, 1))?;
