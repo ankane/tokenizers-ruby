@@ -3,6 +3,7 @@ use std::path::PathBuf;
 use crate::CompiledTokenizer;
 use crate::RbResult;
 
+#[magnus::wrap(class = "Tokenizers::Tokenizer")]
 pub struct Tokenizer;
 
 impl Tokenizer {
