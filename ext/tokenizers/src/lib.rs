@@ -56,6 +56,7 @@ fn init(ruby: &Ruby) -> RbResult<()> {
         "_decode_stream",
         method!(CompiledTokenizer::decode_stream, 2),
     )?;
+    class.define_method("added_tokens", method!(CompiledTokenizer::added_tokens, 0))?;
     class.define_method("_vocab", method!(CompiledTokenizer::get_vocab, 1))?;
     class.define_method("_vocab_size", method!(CompiledTokenizer::get_vocab_size, 1))?;
     class.define_method("token_to_id", method!(CompiledTokenizer::token_to_id, 1))?;

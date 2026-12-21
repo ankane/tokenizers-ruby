@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use magnus::{RArray, Ruby};
+use magnus::{RArray, RHash, Ruby};
 use tk::PaddingParams;
 use tk::TruncationParams;
 use tk::pipeline;
@@ -10,6 +10,7 @@ use tk::pipeline::Input;
 use tk::pipeline::Inputs;
 
 use crate::RbResult;
+use crate::added_token::AddedToken;
 use crate::decode_stream::DecodeStream;
 use crate::encoding::Encoding;
 use crate::error::err;
@@ -144,6 +145,14 @@ impl CompiledTokenizer {
 
     pub fn decode_stream(&self, ids: Option<TokenIds>, skip_special_tokens: bool) -> DecodeStream {
         DecodeStream::from_parts(self.pipeline.clone(), ids, skip_special_tokens)
+    }
+
+    pub fn added_tokens(rb: &Ruby, self_: &Self) -> RbResult<RHash> {
+        let decoder = self_
+            .pipeline
+            .get_added_vocabulary()
+            .get_added_tokens_decoder();
+        Ok(rb.hash_from_iter(decoder.map(|(id, token)| (id, AddedToken::from(token)))))
     }
 
     pub fn get_vocab(rb: &Ruby, self_: &Self, with_added_tokens: bool) -> HashMap<String, u32> {

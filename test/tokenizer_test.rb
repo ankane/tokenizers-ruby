@@ -125,10 +125,10 @@ class TokenizerTest < Minitest::Test
     end
   end
 
-  def test_added_tokens_decoder
+  def test_added_tokens
     tokenizer = Tokenizers.from_pretrained("bert-base-cased").compile
-    assert_equal 5, tokenizer.added_tokens_decoder.size
-    assert_equal "[UNK]", tokenizer.added_tokens_decoder[100].content
+    assert_equal 5, tokenizer.added_tokens.size
+    assert_equal "[UNK]", tokenizer.added_tokens[100].content
   end
 
   def test_padding
