@@ -4,8 +4,8 @@ module Tokenizers
       input,
       add_special_tokens: true,
       encode_special_tokens: false,
-      padding: nil,
-      truncation: nil
+      padding: NO_DEFAULT,
+      truncation: NO_DEFAULT
     )
       _encode(input, add_special_tokens, encode_special_tokens, padding, truncation)
     end
@@ -14,8 +14,8 @@ module Tokenizers
       input,
       add_special_tokens: true,
       encode_special_tokens: false,
-      padding: nil,
-      truncation: nil
+      padding: NO_DEFAULT,
+      truncation: NO_DEFAULT
     )
       _tokenize(input, add_special_tokens, encode_special_tokens, padding, truncation)
     end
@@ -24,8 +24,8 @@ module Tokenizers
       input,
       add_special_tokens: true,
       encode_special_tokens: false,
-      padding: nil,
-      truncation: nil
+      padding: NO_DEFAULT,
+      truncation: NO_DEFAULT
     )
       _encode_batch(input, add_special_tokens, encode_special_tokens, padding, truncation)
     end

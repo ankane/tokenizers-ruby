@@ -48,6 +48,8 @@ require_relative "tokenizers/version"
 module Tokenizers
   class Error < StandardError; end
 
+  NO_DEFAULT = Object.new
+
   def self.from_pretrained(...)
     Tokenizer.from_pretrained(...)
   end
