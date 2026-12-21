@@ -30,8 +30,7 @@ fn init(ruby: &Ruby) -> RbResult<()> {
     let class = module.define_class("Encoding", ruby.class_object())?;
     class.define_method("ids", method!(Encoding::ids, 0))?;
 
-    let class = module.define_class("Tokenizer", ruby.class_object())?;
-    class.define_singleton_method("from_file", function!(CompiledTokenizer::from_file, 1))?;
+    let class = module.define_class("CompiledTokenizer", ruby.class_object())?;
     class.define_method("_encode", method!(CompiledTokenizer::encode, 5))?;
     class.define_method("_tokenize", method!(CompiledTokenizer::tokenize, 5))?;
     class.define_method("_encode_batch", method!(CompiledTokenizer::encode_batch, 5))?;
@@ -44,6 +43,9 @@ fn init(ruby: &Ruby) -> RbResult<()> {
     class.define_method("_vocab_size", method!(CompiledTokenizer::get_vocab_size, 1))?;
     class.define_method("token_to_id", method!(CompiledTokenizer::token_to_id, 1))?;
     class.define_method("id_to_token", method!(CompiledTokenizer::id_to_token, 1))?;
+
+    let class = module.define_class("Tokenizer", ruby.class_object())?;
+    class.define_singleton_method("from_file", function!(CompiledTokenizer::from_file, 1))?;
 
     Ok(())
 }

@@ -14,7 +14,7 @@ use crate::error::err;
 use crate::input::RbInput;
 use crate::type_hints::TokenIds;
 
-#[magnus::wrap(class = "Tokenizers::Tokenizer")]
+#[magnus::wrap(class = "Tokenizers::CompiledTokenizer")]
 pub struct CompiledTokenizer {
     pipeline: pipeline::Tokenizer,
 }
