@@ -21,6 +21,24 @@ impl Padding {
             ))),
         }
     }
+
+    pub(crate) fn repr(params: &PaddingParams) -> RbResult<String> {
+        let length = match Self::fixed_length(params)? {
+            Some(length) => length.to_string(),
+            None => "nil".to_string(),
+        };
+        Ok(format!(
+            "#<Tokenizers::Padding direction={:?}, pad_id={}, pad_type_id={}, pad_token={:?}, length={}, pad_to_multiple_of={}>",
+            params.direction.as_ref(),
+            params.pad_id,
+            params.pad_type_id,
+            params.pad_token,
+            length,
+            params
+                .pad_to_multiple_of
+                .map_or("nil".to_string(), |m| m.to_string()),
+        ))
+    }
 }
 
 pub struct Direction(PaddingDirection);
@@ -84,5 +102,9 @@ impl Padding {
 
     pub fn pad_to_multiple_of(&self) -> Option<usize> {
         self.0.pad_to_multiple_of
+    }
+
+    pub fn inspect(&self) -> RbResult<String> {
+        Self::repr(&self.0)
     }
 }

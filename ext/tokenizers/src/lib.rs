@@ -73,6 +73,7 @@ fn init(ruby: &Ruby) -> RbResult<()> {
         "pad_to_multiple_of",
         method!(Padding::pad_to_multiple_of, 0),
     )?;
+    class.define_method("inspect", method!(Padding::inspect, 0))?;
 
     let class = module.define_class("Truncation", ruby.class_object())?;
     class.define_singleton_method("_new", function!(Truncation::new, 3))?;
