@@ -19,6 +19,13 @@ fn init(ruby: &Ruby) -> RbResult<()> {
 
     let class = module.define_class("AddedToken", ruby.class_object())?;
     class.define_singleton_method("_new", function!(AddedToken::new, 7))?;
+    class.define_method("content", method!(AddedToken::content, 0))?;
+    class.define_method("single_word", method!(AddedToken::single_word, 0))?;
+    class.define_method("lstrip", method!(AddedToken::lstrip, 0))?;
+    class.define_method("rstrip", method!(AddedToken::rstrip, 0))?;
+    class.define_method("normalized", method!(AddedToken::normalized, 0))?;
+    class.define_method("special", method!(AddedToken::special, 0))?;
+    class.define_method("control", method!(AddedToken::control, 0))?;
 
     let class = module.define_class("Encoding", ruby.class_object())?;
     class.define_method("ids", method!(Encoding::ids, 0))?;

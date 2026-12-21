@@ -29,4 +29,32 @@ impl AddedToken {
         token.control = control;
         token.into()
     }
+
+    pub fn content(&self) -> &str {
+        &self.0.content
+    }
+
+    pub fn single_word(&self) -> bool {
+        self.0.single_word
+    }
+
+    pub fn lstrip(&self) -> bool {
+        self.0.lstrip
+    }
+
+    pub fn rstrip(&self) -> bool {
+        self.0.rstrip
+    }
+
+    pub fn normalized(&self) -> bool {
+        self.0.normalized
+    }
+
+    pub fn special(&self) -> bool {
+        self.0.special
+    }
+
+    pub fn control(&self) -> bool {
+        self.0.control
+    }
 }
