@@ -3,8 +3,8 @@ name = "tokenizers-ruby"
 version = "0.7.0"
 license = "Apache-2.0"
 authors = ["Andrew Kane <andrew@ankane.org>"]
-edition = "2021"
-rust-version = "1.63.0"
+edition = "2024"
+rust-version = "1.85.0"
 publish = false
 
 [lib]
@@ -12,13 +12,24 @@ name = "tokenizers"
 crate-type = ["cdylib"]
 
 [dependencies]
-ahash = { version = "0.8.11", features = ["serde"] }
 magnus = "0.9"
-onig = { version = "6", default-features = false }
-rb-sys = "0.9"
-serde = { version = "1", features = ["rc", "derive"] }
+# rb-sys = "0.9"
+# serde = { version = "1", features = ["rc", "derive"] }
+# serde_json = "1"
 
-[dependencies.tokenizers]
-version = "=0.23.2" # also update in from_pretrained.rb
+[dependencies.tk]
+package = "tokenizers"
+version = "=1.0.0" # also update in from_pretrained.rb
 default-features = false
-features = ["progressbar", "onig", "esaxx_fast"]
+features = [
+  "serialize",
+  "convert",
+  "parallelism",
+  "normalizers",
+  "bpe",
+  "unigram",
+  "wordpiece",
+  "wordlevel",
+  "unicode-scripts",
+  "regex",
+]

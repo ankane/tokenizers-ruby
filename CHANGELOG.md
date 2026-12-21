@@ -1,6 +1,6 @@
-## 0.7.1 (unreleased)
+## 0.8.0 (unreleased)
 
-- Updated Tokenizers to 0.23.2
+- Updated Tokenizers to 1.0.0
 
 ## 0.7.0 (2026-04-27)
 

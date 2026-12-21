@@ -1,0 +1,30 @@
+use magnus::{TryConvert, Value};
+use tk::pipeline::{Input, Inputs};
+
+use crate::RbResult;
+
+pub enum RbInput {
+    Single(String),
+    Pair([String; 2]),
+}
+
+impl From<RbInput> for Input {
+    fn from(value: RbInput) -> Self {
+        match value {
+            RbInput::Pair([left, right]) => Input::Pair(left, right),
+            RbInput::Single(single) => Input::Single(single),
+        }
+    }
+}
+
+impl From<RbInput> for Inputs {
+    fn from(value: RbInput) -> Self {
+        Self::Single(value.into())
+    }
+}
+
+impl TryConvert for RbInput {
+    fn try_convert(ob: Value) -> RbResult<Self> {
+        Ok(Self::Single(String::try_convert(ob)?))
+    }
+}
