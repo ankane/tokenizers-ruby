@@ -243,13 +243,13 @@ class TokenizerTest < Minitest::Test
     assert_equal "Ruby", tokenizer.decoder.decode(["Ruby"])
   end
 
-  def test_padding
+  def test_padding_object
     padding = Tokenizers::Padding.new(direction: "left", pad_id: 151643)
     assert_equal "left", padding.direction
     assert_equal 151643, padding.pad_id
   end
 
-  def test_truncation
+  def test_truncation_object
     truncation = Tokenizers::Truncation.new(512, strategy: "longest_first")
     assert_equal 512, truncation.max_length
     assert_equal "longest_first", truncation.strategy
