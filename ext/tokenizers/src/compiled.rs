@@ -11,6 +11,7 @@ use crate::RbResult;
 use crate::encoding::Encoding;
 use crate::error::err;
 use crate::input::RbInput;
+use crate::ruby::GvlExt;
 use crate::type_hints::TokenIds;
 
 #[magnus::wrap(class = "Tokenizers::CompiledTokenizer")]
@@ -48,7 +49,8 @@ fn encode_options(
 
 impl CompiledTokenizer {
     pub fn encode(
-        &self,
+        rb: &Ruby,
+        self_: &Self,
         input: RbInput,
         add_special_tokens: bool,
         encode_special_tokens: bool,
@@ -61,7 +63,9 @@ impl CompiledTokenizer {
             padding,
             truncation,
         );
-        let encoding = self.encode_one(input, &options).map_err(err)?;
+        let encoding = rb
+            .detach(|| self_.encode_one(input, &options))
+            .map_err(err)?;
         Ok(Encoding::from(encoding))
     }
 

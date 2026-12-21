@@ -1152,6 +1152,7 @@ name = "tokenizers-ruby"
 version = "0.7.0"
 dependencies = [
  "magnus",
+ "rb-sys",
  "tokenizers",
 ]
 

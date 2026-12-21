@@ -3,6 +3,7 @@ mod compiled;
 mod encoding;
 mod error;
 mod input;
+mod ruby;
 mod tokenizer;
 mod type_hints;
 
