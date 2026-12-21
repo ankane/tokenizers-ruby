@@ -23,6 +23,8 @@ fn init(ruby: &Ruby) -> RbResult<()> {
     class.define_method("_encode", method!(CompiledTokenizer::encode, 5))?;
     class.define_method("_encode_batch", method!(CompiledTokenizer::encode_batch, 5))?;
     class.define_method("_decode", method!(CompiledTokenizer::decode, 2))?;
+    class.define_method("_vocab", method!(CompiledTokenizer::get_vocab, 1))?;
+    class.define_method("_vocab_size", method!(CompiledTokenizer::get_vocab_size, 1))?;
     class.define_method("token_to_id", method!(CompiledTokenizer::token_to_id, 1))?;
     class.define_method("id_to_token", method!(CompiledTokenizer::id_to_token, 1))?;
 

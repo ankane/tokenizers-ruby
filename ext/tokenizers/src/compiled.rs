@@ -1,3 +1,4 @@
+use std::collections::HashMap;
 use std::path::PathBuf;
 
 use magnus::{RArray, Ruby, Value};
@@ -95,6 +96,14 @@ impl CompiledTokenizer {
         let ids = ids.as_slice();
         let options = DecodeOptions::default().with_skip_special_tokens(skip_special_tokens);
         self.pipeline.decode(ids, &options).map_err(err)
+    }
+
+    pub fn get_vocab(&self, with_added_tokens: bool) -> HashMap<String, u32> {
+        self.pipeline.get_vocab(with_added_tokens).collect()
+    }
+
+    pub fn get_vocab_size(&self, with_added_tokens: bool) -> usize {
+        self.pipeline.get_vocab_size(with_added_tokens)
     }
 
     pub fn token_to_id(&self, token: String) -> Option<u32> {

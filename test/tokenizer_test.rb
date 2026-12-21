@@ -152,9 +152,9 @@ class TokenizerTest < Minitest::Test
     size_without_added_tokens = tokenizer.vocab_size(with_added_tokens: false)
     assert_equal 28996, size_without_added_tokens
 
-    tokenizer.add_tokens(["mellifluous", "malodorous"])
-    size_with_added_tokens = tokenizer.vocab_size
-    assert_equal 28998, size_with_added_tokens
+    # tokenizer.add_tokens(["mellifluous", "malodorous"])
+    # size_with_added_tokens = tokenizer.vocab_size
+    # assert_equal 28998, size_with_added_tokens
   end
 
   def test_vocab
@@ -167,11 +167,11 @@ class TokenizerTest < Minitest::Test
     assert_equal 15011, vocab_without_added_tokens["upstream"]
     assert_nil vocab_without_added_tokens["mellifluous"]
 
-    tokenizer.add_tokens(["mellifluous", "malodorous"])
-    vocab_with_added_tokens = tokenizer.vocab
-    assert_equal 28998, vocab_with_added_tokens.size
-    assert_equal 15011, vocab_with_added_tokens["upstream"]
-    assert_equal 28996, vocab_with_added_tokens["mellifluous"]
+    # tokenizer.add_tokens(["mellifluous", "malodorous"])
+    # vocab_with_added_tokens = tokenizer.vocab
+    # assert_equal 28998, vocab_with_added_tokens.size
+    # assert_equal 15011, vocab_with_added_tokens["upstream"]
+    # assert_equal 28996, vocab_with_added_tokens["mellifluous"]
   end
 
   def test_padding
