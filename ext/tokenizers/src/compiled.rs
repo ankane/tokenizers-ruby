@@ -70,7 +70,8 @@ impl CompiledTokenizer {
     }
 
     pub fn tokenize(
-        &self,
+        rb: &Ruby,
+        self_: &Self,
         input: RbInput,
         add_special_tokens: bool,
         encode_special_tokens: bool,
@@ -83,14 +84,18 @@ impl CompiledTokenizer {
             padding,
             truncation,
         );
-        let encoding = self.encode_one(input, &options).map_err(err)?;
-        Ok(self
-            .pipeline
-            .decode_tokens(encoding.ids(), &DecodeOptions::keep_specials()))
+        rb.detach(|| -> tk::Result<Vec<String>> {
+            let encoding = self_.encode_one(input, &options)?;
+            Ok(self_
+                .pipeline
+                .decode_tokens(encoding.ids(), &DecodeOptions::keep_specials()))
+        })
+        .map_err(err)
     }
 
     pub fn encode_batch(
-        &self,
+        rb: &Ruby,
+        self_: &Self,
         inputs: Vec<RbInput>,
         add_special_tokens: bool,
         encode_special_tokens: bool,
@@ -104,30 +109,41 @@ impl CompiledTokenizer {
             truncation,
         );
         let inputs = Inputs::Batch(inputs.into_iter().map(Input::from).collect());
-        let encodings = self.pipeline.encode(inputs, &options).wait().map_err(err)?;
-        Ok(Ruby::get()
-            .unwrap()
-            .ary_from_iter(encodings.into_iter().map(Encoding::from)))
+        let encodings = rb
+            .detach(|| self_.pipeline.encode(inputs, &options).wait())
+            .map_err(err)?;
+        Ok(rb.ary_from_iter(encodings.into_iter().map(Encoding::from)))
     }
 
-    pub fn decode(&self, ids: TokenIds, skip_special_tokens: bool) -> RbResult<String> {
+    pub fn decode(
+        rb: &Ruby,
+        self_: &Self,
+        ids: TokenIds,
+        skip_special_tokens: bool,
+    ) -> RbResult<String> {
         let ids = ids.as_slice();
         let options = DecodeOptions::default().with_skip_special_tokens(skip_special_tokens);
-        self.pipeline.decode(ids, &options).map_err(err)
+        rb.detach(|| self_.pipeline.decode(ids, &options))
+            .map_err(err)
     }
 
-    pub fn decode_tokens(&self, ids: TokenIds, skip_special_tokens: bool) -> RbResult<Vec<String>> {
+    pub fn decode_tokens(
+        rb: &Ruby,
+        self_: &Self,
+        ids: TokenIds,
+        skip_special_tokens: bool,
+    ) -> RbResult<Vec<String>> {
         let ids = ids.as_slice();
         let options = DecodeOptions::default().with_skip_special_tokens(skip_special_tokens);
-        Ok(self.pipeline.decode_tokens(ids, &options))
+        Ok(rb.detach(|| self_.pipeline.decode_tokens(ids, &options)))
     }
 
-    pub fn get_vocab(&self, with_added_tokens: bool) -> HashMap<String, u32> {
-        self.pipeline.get_vocab(with_added_tokens).collect()
+    pub fn get_vocab(rb: &Ruby, self_: &Self, with_added_tokens: bool) -> HashMap<String, u32> {
+        rb.detach(|| self_.pipeline.get_vocab(with_added_tokens).collect())
     }
 
-    pub fn get_vocab_size(&self, with_added_tokens: bool) -> usize {
-        self.pipeline.get_vocab_size(with_added_tokens)
+    pub fn get_vocab_size(rb: &Ruby, self_: &Self, with_added_tokens: bool) -> usize {
+        rb.detach(|| self_.pipeline.get_vocab_size(with_added_tokens))
     }
 
     pub fn token_to_id(&self, token: String) -> Option<u32> {
