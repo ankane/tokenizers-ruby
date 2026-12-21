@@ -8,6 +8,7 @@ mod error;
 mod input;
 mod options;
 mod parallelism;
+mod regex;
 mod ruby;
 mod tokenizer;
 mod type_hints;

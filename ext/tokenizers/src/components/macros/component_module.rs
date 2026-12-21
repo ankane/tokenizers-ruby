@@ -34,6 +34,8 @@ macro_rules! component_module {
         })?
     ),* $(,)?) => {
         mod classes {
+            use $crate::components::macros::field_types::{arg, value};
+
             $crate::components::macros::component_kind! {
                 kind: $kind,
                 ruby_module: $ruby_module,
@@ -50,19 +52,26 @@ macro_rules! component_module {
 
             $(
                 pub struct $class;
+
+                impl $class {
+                    // pub fn new($($($key: arg::$field_type),*)?) -> crate::RbResult<()> {
+                    pub fn new() -> crate::RbResult<()> {
+                        Ok(())
+                    }
+                }
             )*
         }
 
         pub use classes::{$kind, $($sequence,)? $($class),*};
 
-        use magnus::{Ruby, RModule, prelude::*};
-        use crate::RbResult;
+        use magnus::{Ruby, RModule, function, prelude::*};
 
-        pub fn init(tokenizers: &RModule) -> RbResult<()> {
+        pub fn init(tokenizers: &RModule) -> crate::RbResult<()> {
             let ruby = Ruby::get_with(tokenizers.as_value());
             let module = tokenizers.define_module($ruby_module)?;
             $(
-                module.define_class(stringify!($class), ruby.class_object())?;
+                let class = module.define_class(stringify!($class), ruby.class_object())?;
+                class.define_singleton_method("_new", function!($class::new, 0))?;
             )*
 
             Ok(())
