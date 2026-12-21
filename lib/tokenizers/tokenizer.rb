@@ -10,8 +10,12 @@ module Tokenizers
       _save(path, pretty)
     end
 
-    def encode(sequence, add_special_tokens: true, encode_special_tokens: false, padding: nil, truncation: nil)
-      _encode(sequence, add_special_tokens, encode_special_tokens, padding, truncation)
+    def encode(input, add_special_tokens: true, encode_special_tokens: false, padding: nil, truncation: nil)
+      _encode(input, add_special_tokens, encode_special_tokens, padding, truncation)
+    end
+
+    def tokenize(input, add_special_tokens: true, encode_special_tokens: false, padding: nil, truncation: nil)
+      _tokenize(input, add_special_tokens, encode_special_tokens, padding, truncation)
     end
 
     def encode_batch(input, add_special_tokens: true, encode_special_tokens: false, padding: nil, truncation: nil)

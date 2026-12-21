@@ -71,6 +71,26 @@ impl CompiledTokenizer {
         Ok(Encoding::from(encoding))
     }
 
+    pub fn tokenize(
+        &self,
+        input: RbInput,
+        add_special_tokens: bool,
+        encode_special_tokens: bool,
+        padding: Value,
+        truncation: Value,
+    ) -> RbResult<Vec<String>> {
+        let options = encode_options(
+            add_special_tokens,
+            encode_special_tokens,
+            padding,
+            truncation,
+        );
+        let encoding = self.encode_one(input, &options).map_err(err)?;
+        Ok(self
+            .pipeline
+            .decode_tokens(encoding.ids(), &DecodeOptions::keep_specials()))
+    }
+
     pub fn encode_batch(
         &self,
         inputs: Vec<RbInput>,
