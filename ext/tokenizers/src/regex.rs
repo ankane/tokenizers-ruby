@@ -1,5 +1,3 @@
-
-
 pub struct Regex {
     pattern: String,
     syntax: String,
