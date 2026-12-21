@@ -1,3 +1,4 @@
+use magnus::{RArray, Ruby};
 use tk::pipeline;
 
 #[magnus::wrap(class = "Tokenizers::Encoding")]
@@ -13,8 +14,7 @@ impl From<pipeline::Encoding> for Encoding {
 }
 
 impl Encoding {
-    // TODO return RArray
-    pub fn ids(&self) -> Vec<u32> {
-        self.inner.ids().to_vec()
+    pub fn ids(rb: &Ruby, self_: &Self) -> RArray {
+        rb.ary_from_iter(self_.inner.ids().iter().copied())
     }
 }
