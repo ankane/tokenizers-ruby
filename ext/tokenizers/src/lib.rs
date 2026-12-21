@@ -3,6 +3,7 @@ mod compiled;
 mod encoding;
 mod error;
 mod input;
+mod options;
 mod ruby;
 mod tokenizer;
 mod type_hints;
@@ -46,6 +47,10 @@ fn init(ruby: &Ruby) -> RbResult<()> {
     class.define_method("_vocab_size", method!(CompiledTokenizer::get_vocab_size, 1))?;
     class.define_method("token_to_id", method!(CompiledTokenizer::token_to_id, 1))?;
     class.define_method("id_to_token", method!(CompiledTokenizer::id_to_token, 1))?;
+
+    let _class = module.define_class("PaddingParams", ruby.class_object())?;
+
+    let _class = module.define_class("TruncationParams", ruby.class_object())?;
 
     let class = module.define_class("Tokenizer", ruby.class_object())?;
     class.define_singleton_method("from_file", function!(Tokenizer::from_file, 1))?;
