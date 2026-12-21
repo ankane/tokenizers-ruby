@@ -28,5 +28,4 @@ jobs:
       - if: ${{ runner.os == 'Windows' }}
         run: echo "RUST_TARGET=x86_64-pc-windows-gnu" >> "$env:GITHUB_ENV"
       - run: bundle exec rake compile
-      - run: bundle exec rake download:files
       - run: bundle exec rake test
