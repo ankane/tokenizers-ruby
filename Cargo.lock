@@ -1153,6 +1153,7 @@ version = "0.7.0"
 dependencies = [
  "magnus",
  "rb-sys",
+ "serde_json",
  "tokenizers",
 ]
 

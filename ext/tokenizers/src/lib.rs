@@ -1,5 +1,7 @@
 mod added_token;
+mod added_tokens_spec;
 mod compiled;
+mod components;
 mod decode_stream;
 mod encoding;
 mod error;
@@ -21,6 +23,8 @@ use crate::parallelism::{get_max_threads, set_max_threads};
 use crate::tokenizer::Tokenizer;
 
 type RbResult<T> = Result<T, Error>;
+
+type JsonObject = serde_json::Map<String, serde_json::Value>;
 
 #[magnus::init(name = "tokenizers")]
 fn init(ruby: &Ruby) -> RbResult<()> {

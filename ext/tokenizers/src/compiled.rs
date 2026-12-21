@@ -16,15 +16,20 @@ use crate::error::err;
 use crate::input::RbInput;
 use crate::options::OverrideSentinel;
 use crate::ruby::GvlExt;
+use crate::tokenizer::TokenizerSpec;
 use crate::type_hints::TokenIds;
 
 #[magnus::wrap(class = "Tokenizers::CompiledTokenizer")]
 pub struct CompiledTokenizer {
-    // TODO remove pub
-    pub pipeline: pipeline::Tokenizer,
+    pipeline: pipeline::Tokenizer,
 }
 
 impl CompiledTokenizer {
+    pub(crate) fn new(rb: &Ruby, spec: TokenizerSpec) -> RbResult<Self> {
+        let pipeline = rb.detach(|| spec.compile()).map_err(err)?;
+        Ok(Self { pipeline })
+    }
+
     fn encode_one(
         &self,
         input: RbInput,
