@@ -7,9 +7,7 @@ class TokenizerTest < Minitest::Test
     # encode
     encoded = tokenizer.encode("I can feel the magic, can you?")
     expected_ids = [101, 146, 1169, 1631, 1103, 3974, 117, 1169, 1128, 136, 102]
-    expected_tokens = ["[CLS]", "I", "can", "feel", "the", "magic", ",", "can", "you", "?", "[SEP]"]
     assert_equal expected_ids, encoded.ids
-    # assert_equal expected_tokens, encoded.tokens
 
     # decode
     assert_equal "I can feel the magic, can you?", tokenizer.decode(encoded.ids)
@@ -21,19 +19,7 @@ class TokenizerTest < Minitest::Test
     # encode
     encoded = tokenizer.encode("Mythological creatures like the mighty gryphon inspire awe!")
     expected_ids = [41444, 2770, 8109, 588, 262, 18680, 308, 563, 746, 261, 18330, 25030, 0]
-    expected_tokens = ["Myth", "ological", "Ġcreatures", "Ġlike", "Ġthe", "Ġmighty", "Ġg", "ry", "ph", "on", "Ġinspire", "Ġawe", "!"]
-    expected_word_ids = [0, 0, 1, 2, 3, 4, 5, 5, 5, 5, 6, 7, 8]
-
     assert_equal expected_ids, encoded.ids
-    # assert_equal expected_tokens, encoded.tokens
-    # assert_equal expected_word_ids, encoded.word_ids
-
-    # assert_equal [6, 10], encoded.word_to_tokens(5)
-    # assert_equal [38, 46], encoded.word_to_chars(5)
-    # assert_equal [4, 12], encoded.token_to_chars(1)
-    # assert_equal 0, encoded.token_to_word(1)
-    # assert_equal 7, encoded.char_to_token(41)
-    # assert_equal 10, encoded.char_to_token(48)
 
     # decode
     assert_equal "Mythological creatures like the mighty gryphon inspire awe!", tokenizer.decode(encoded.ids)
