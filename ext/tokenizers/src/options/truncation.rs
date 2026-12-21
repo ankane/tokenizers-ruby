@@ -11,6 +11,15 @@ impl Truncation {
     pub(crate) fn params(&self) -> &TruncationParams {
         &self.0
     }
+
+    pub(crate) fn repr(params: &TruncationParams) -> String {
+        format!(
+            "#<Tokenizers::Truncation max_length={}, strategy={:?}, direction={:?}>",
+            params.max_length,
+            params.strategy.as_ref(),
+            params.direction.as_ref(),
+        )
+    }
 }
 
 pub struct Strategy(TruncationStrategy);
@@ -73,5 +82,9 @@ impl Truncation {
 
     pub fn direction(&self) -> Direction {
         Direction(self.0.direction)
+    }
+
+    pub fn inspect(&self) -> String {
+        Self::repr(&self.0)
     }
 }

@@ -80,6 +80,7 @@ fn init(ruby: &Ruby) -> RbResult<()> {
     class.define_method("max_length", method!(Truncation::max_length, 0))?;
     class.define_method("strategy", method!(Truncation::strategy, 0))?;
     class.define_method("direction", method!(Truncation::direction, 0))?;
+    class.define_method("inspect", method!(Truncation::inspect, 0))?;
 
     let class = module.define_class("Tokenizer", ruby.class_object())?;
     class.define_singleton_method("from_file", function!(Tokenizer::from_file, 1))?;
