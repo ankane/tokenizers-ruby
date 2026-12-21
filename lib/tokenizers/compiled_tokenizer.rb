@@ -1,14 +1,32 @@
 module Tokenizers
   class CompiledTokenizer
-    def encode(input, add_special_tokens: true, encode_special_tokens: false, padding: nil, truncation: nil)
+    def encode(
+      input,
+      add_special_tokens: true,
+      encode_special_tokens: false,
+      padding: nil,
+      truncation: nil
+    )
       _encode(input, add_special_tokens, encode_special_tokens, padding, truncation)
     end
 
-    def tokenize(input, add_special_tokens: true, encode_special_tokens: false, padding: nil, truncation: nil)
+    def tokenize(
+      input,
+      add_special_tokens: true,
+      encode_special_tokens: false,
+      padding: nil,
+      truncation: nil
+    )
       _tokenize(input, add_special_tokens, encode_special_tokens, padding, truncation)
     end
 
-    def encode_batch(input, add_special_tokens: true, encode_special_tokens: false, padding: nil, truncation: nil)
+    def encode_batch(
+      input,
+      add_special_tokens: true,
+      encode_special_tokens: false,
+      padding: nil,
+      truncation: nil
+    )
       _encode_batch(input, add_special_tokens, encode_special_tokens, padding, truncation)
     end
 
