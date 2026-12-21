@@ -1,9 +1,11 @@
 use std::path::PathBuf;
 
-use magnus::Value;
+use magnus::{RArray, Ruby, Value};
 use tk::pipeline;
 use tk::pipeline::DecodeOptions;
 use tk::pipeline::EncodeOptions;
+use tk::pipeline::Input;
+use tk::pipeline::Inputs;
 
 use crate::RbResult;
 use crate::encoding::Encoding;
@@ -66,6 +68,27 @@ impl CompiledTokenizer {
         );
         let encoding = self.encode_one(input, &options).map_err(err)?;
         Ok(Encoding::from(encoding))
+    }
+
+    pub fn encode_batch(
+        &self,
+        inputs: Vec<RbInput>,
+        add_special_tokens: bool,
+        encode_special_tokens: bool,
+        padding: Value,
+        truncation: Value,
+    ) -> RbResult<RArray> {
+        let options = encode_options(
+            add_special_tokens,
+            encode_special_tokens,
+            padding,
+            truncation,
+        );
+        let inputs = Inputs::Batch(inputs.into_iter().map(Input::from).collect());
+        let encodings = self.pipeline.encode(inputs, &options).wait().map_err(err)?;
+        Ok(Ruby::get()
+            .unwrap()
+            .ary_from_iter(encodings.into_iter().map(Encoding::from)))
     }
 
     pub fn decode(&self, ids: TokenIds, skip_special_tokens: bool) -> RbResult<String> {

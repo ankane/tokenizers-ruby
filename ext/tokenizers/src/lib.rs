@@ -21,6 +21,7 @@ fn init(ruby: &Ruby) -> RbResult<()> {
     let class = module.define_class("Tokenizer", ruby.class_object())?;
     class.define_singleton_method("from_file", function!(CompiledTokenizer::from_file, 1))?;
     class.define_method("_encode", method!(CompiledTokenizer::encode, 5))?;
+    class.define_method("_encode_batch", method!(CompiledTokenizer::encode_batch, 5))?;
     class.define_method("_decode", method!(CompiledTokenizer::decode, 2))?;
 
     Ok(())

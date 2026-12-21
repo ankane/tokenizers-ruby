@@ -1,3 +1,4 @@
+use magnus::try_convert::TryConvertOwned;
 use magnus::{TryConvert, Value};
 use tk::pipeline::{Input, Inputs};
 
@@ -28,3 +29,5 @@ impl TryConvert for RbInput {
         Ok(Self::Single(String::try_convert(ob)?))
     }
 }
+
+unsafe impl TryConvertOwned for RbInput {}
