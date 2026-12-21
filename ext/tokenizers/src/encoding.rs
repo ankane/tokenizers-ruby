@@ -25,28 +25,36 @@ impl Encoding {
         rb.ary_from_iter(self_.inner.ids().iter().copied())
     }
 
-    pub fn type_ids(&self) -> Vec<u32> {
-        self.type_ids
-            .get_or_init(|| {
-                if let Some(inner) = self.inner.type_ids() {
-                    bytes_slice_to_u32(inner)
-                } else {
-                    vec![0; self.inner.len()]
-                }
-            })
-            .clone()
+    pub fn type_ids(rb: &Ruby, self_: &Self) -> RArray {
+        rb.ary_from_iter(
+            self_
+                .type_ids
+                .get_or_init(|| {
+                    if let Some(inner) = self_.inner.type_ids() {
+                        bytes_slice_to_u32(inner)
+                    } else {
+                        vec![0; self_.inner.len()]
+                    }
+                })
+                .iter()
+                .copied(),
+        )
     }
 
-    pub fn attention_mask(&self) -> Vec<u32> {
-        self.attention_mask
-            .get_or_init(|| {
-                if let Some(inner) = self.inner.attention_mask() {
-                    bytes_slice_to_u32(inner)
-                } else {
-                    vec![1; self.inner.len()]
-                }
-            })
-            .clone()
+    pub fn attention_mask(rb: &Ruby, self_: &Self) -> RArray {
+        rb.ary_from_iter(
+            self_
+                .attention_mask
+                .get_or_init(|| {
+                    if let Some(inner) = self_.inner.attention_mask() {
+                        bytes_slice_to_u32(inner)
+                    } else {
+                        vec![1; self_.inner.len()]
+                    }
+                })
+                .iter()
+                .copied(),
+        )
     }
 }
 
