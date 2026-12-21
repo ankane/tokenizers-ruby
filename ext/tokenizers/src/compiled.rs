@@ -29,6 +29,20 @@ impl CompiledTokenizer {
     }
 }
 
+fn encode_options(
+    add_special_tokens: bool,
+    encode_special_tokens: bool,
+    _padding: Value,
+    _truncation: Value,
+) -> EncodeOptions {
+    let mut options = EncodeOptions::default();
+    options.add_special_tokens = add_special_tokens;
+    options.encode_special_tokens = encode_special_tokens;
+    // options.padding = padding.into();
+    // options.truncation = truncation.into();
+    options
+}
+
 impl CompiledTokenizer {
     pub fn from_file(path: PathBuf) -> RbResult<Self> {
         Ok(Self {
@@ -39,11 +53,17 @@ impl CompiledTokenizer {
     pub fn encode(
         &self,
         input: RbInput,
-        _pair: Option<Value>,
-        _is_pretokenized: bool,
-        _add_special_tokens: bool,
+        add_special_tokens: bool,
+        encode_special_tokens: bool,
+        padding: Value,
+        truncation: Value,
     ) -> RbResult<Encoding> {
-        let options = pipeline::EncodeOptions::default();
+        let options = encode_options(
+            add_special_tokens,
+            encode_special_tokens,
+            padding,
+            truncation,
+        );
         let encoding = self.encode_one(input, &options).map_err(err)?;
         Ok(Encoding::from(encoding))
     }
