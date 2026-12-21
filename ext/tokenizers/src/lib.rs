@@ -79,6 +79,7 @@ fn init(ruby: &Ruby) -> RbResult<()> {
 
     let class = module.define_class("Tokenizer", ruby.class_object())?;
     class.define_singleton_method("from_file", function!(Tokenizer::from_file, 1))?;
+    class.define_method("compile", method!(Tokenizer::compile, 0))?;
 
     let decoders = module.define_module("Decoders")?;
     let class = decoders.define_class("DecodeStream", ruby.class_object())?;

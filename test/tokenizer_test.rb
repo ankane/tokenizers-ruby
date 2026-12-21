@@ -2,7 +2,7 @@ require_relative "test_helper"
 
 class TokenizerTest < Minitest::Test
   def test_from_pretrained_bert
-    tokenizer = Tokenizers.from_pretrained("bert-base-cased")
+    tokenizer = Tokenizers.from_pretrained("bert-base-cased").compile
 
     # encode
     encoded = tokenizer.encode("I can feel the magic, can you?")
@@ -14,7 +14,7 @@ class TokenizerTest < Minitest::Test
   end
 
   def test_from_pretrained_gpt2
-    tokenizer = Tokenizers.from_pretrained("gpt2")
+    tokenizer = Tokenizers.from_pretrained("gpt2").compile
 
     # encode
     encoded = tokenizer.encode("Mythological creatures like the mighty gryphon inspire awe!")
