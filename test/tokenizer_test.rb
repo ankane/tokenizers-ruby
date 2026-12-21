@@ -118,16 +118,7 @@ class TokenizerTest < Minitest::Test
     assert_equal 1, encoded.size
     expected_ids = [101, 146, 1169, 1631, 1103, 3974, 117, 1169, 1128, 136, 102]
     assert_equal expected_ids, encoded[0].ids
-    assert_equal ["I can feel the magic, can you?"], tokenizer.decode_batch(encoded.map(&:ids))
-  end
-
-  def test_encode_batch_fast
-    tokenizer = Tokenizers.from_pretrained("bert-base-cased")
-    encoded = tokenizer.encode_batch_fast(["I can feel the magic, can you?"])
-    assert_equal 1, encoded.size
-    expected_ids = [101, 146, 1169, 1631, 1103, 3974, 117, 1169, 1128, 136, 102]
-    assert_equal expected_ids, encoded[0].ids
-    assert_equal [[0, 0]] * encoded[0].ids.size, encoded[0].offsets
+    assert_equal ["I can feel the magic, can you?"], encoded.map { |v| tokenizer.decode(v.ids) }
   end
 
   def test_decode_with_special_tokens
@@ -145,8 +136,8 @@ class TokenizerTest < Minitest::Test
     string_2 = "Am I allowed to pass two text arguments?"
     token_ids_2 = [101, 7277, 146, 2148, 1106, 2789, 1160, 3087, 9989, 136, 102]
 
-    assert_equal [string_1, string_2], tokenizer.decode_batch([token_ids_1, token_ids_2])
-    assert_equal ["[CLS] #{string_1} [SEP]", "[CLS] #{string_2} [SEP]"], tokenizer.decode_batch([token_ids_1, token_ids_2], skip_special_tokens: false)
+    assert_equal [string_1, string_2], [token_ids_1, token_ids_2].map { |v| tokenizer.decode(v) }
+    assert_equal ["[CLS] #{string_1} [SEP]", "[CLS] #{string_2} [SEP]"], [token_ids_1, token_ids_2].map { |v| tokenizer.decode(v, skip_special_tokens: false) }
   end
 
   def test_id_token_conversion

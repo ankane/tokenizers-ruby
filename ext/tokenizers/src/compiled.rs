@@ -96,4 +96,12 @@ impl CompiledTokenizer {
         let options = DecodeOptions::default().with_skip_special_tokens(skip_special_tokens);
         self.pipeline.decode(ids, &options).map_err(err)
     }
+
+    pub fn token_to_id(&self, token: String) -> Option<u32> {
+        self.pipeline.token_to_id(&token)
+    }
+
+    pub fn id_to_token(&self, id: u32) -> Option<String> {
+        self.pipeline.id_to_token(id)
+    }
 }
