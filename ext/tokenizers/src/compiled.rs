@@ -51,6 +51,6 @@ impl CompiledTokenizer {
     pub fn decode(&self, ids: TokenIds, skip_special_tokens: bool) -> RbResult<String> {
         let ids = ids.as_slice();
         let options = DecodeOptions::default().with_skip_special_tokens(skip_special_tokens);
-        Ok(self.pipeline.decode(ids, &options).unwrap())
+        self.pipeline.decode(ids, &options).map_err(err)
     }
 }
