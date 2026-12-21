@@ -28,13 +28,19 @@ impl<T> From<OverrideSentinel<T>> for Override<T> {
 }
 
 impl TryConvert for OverrideSentinel<PaddingParams> {
-    fn try_convert(ob: Value) -> RbResult<Self> {
-        todo!();
+    fn try_convert(obj: Value) -> RbResult<Self> {
+        Ok(match Option::<&Padding>::try_convert(obj)? {
+            None => Self::Off,
+            Some(padding) => Self::With(padding.params().clone()),
+        })
     }
 }
 
 impl TryConvert for OverrideSentinel<TruncationParams> {
-    fn try_convert(ob: Value) -> RbResult<Self> {
-        todo!();
+    fn try_convert(obj: Value) -> RbResult<Self> {
+        Ok(match Option::<&Truncation>::try_convert(obj)? {
+            None => Self::Off,
+            Some(truncation) => Self::With(truncation.params().clone()),
+        })
     }
 }
