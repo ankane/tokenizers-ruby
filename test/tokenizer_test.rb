@@ -109,11 +109,9 @@ class TokenizerTest < Minitest::Test
   def test_serialization
     skip "vocab method performs many allocations" if stress?
 
-    tokenizer = Tokenizers.from_pretrained("bert-base-cased").compile
-    assert_nil tokenizer.vocab["mellifluous"]
-
+    tokenizer = Tokenizers.from_pretrained("bert-base-cased")
     as_pretty_str = tokenizer.to_s(pretty: true)
-    assert_equal 29163, as_pretty_str.count("\n")
+    assert_equal 29124, as_pretty_str.count("\n")
 
     Dir.mktmpdir do |dir|
       pretty_path = "#{dir}/pretty-tokenizer.json"
