@@ -3,6 +3,7 @@ mod compiled;
 mod encoding;
 mod error;
 mod input;
+mod tokenizer;
 mod type_hints;
 
 use magnus::{Error, Ruby, function, method, prelude::*};
@@ -10,6 +11,7 @@ use magnus::{Error, Ruby, function, method, prelude::*};
 use crate::added_token::AddedToken;
 use crate::compiled::CompiledTokenizer;
 use crate::encoding::Encoding;
+use crate::tokenizer::Tokenizer;
 
 type RbResult<T> = Result<T, Error>;
 
@@ -45,7 +47,7 @@ fn init(ruby: &Ruby) -> RbResult<()> {
     class.define_method("id_to_token", method!(CompiledTokenizer::id_to_token, 1))?;
 
     let class = module.define_class("Tokenizer", ruby.class_object())?;
-    class.define_singleton_method("from_file", function!(CompiledTokenizer::from_file, 1))?;
+    class.define_singleton_method("from_file", function!(Tokenizer::from_file, 1))?;
 
     Ok(())
 }

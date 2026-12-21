@@ -1,5 +1,4 @@
 use std::collections::HashMap;
-use std::path::PathBuf;
 
 use magnus::{RArray, Ruby, Value};
 use tk::pipeline;
@@ -16,7 +15,8 @@ use crate::type_hints::TokenIds;
 
 #[magnus::wrap(class = "Tokenizers::CompiledTokenizer")]
 pub struct CompiledTokenizer {
-    pipeline: pipeline::Tokenizer,
+    // TODO remove pub
+    pub pipeline: pipeline::Tokenizer,
 }
 
 impl CompiledTokenizer {
@@ -47,12 +47,6 @@ fn encode_options(
 }
 
 impl CompiledTokenizer {
-    pub fn from_file(path: PathBuf) -> RbResult<Self> {
-        Ok(Self {
-            pipeline: tk::from_file(path).unwrap(),
-        })
-    }
-
     pub fn encode(
         &self,
         input: RbInput,
