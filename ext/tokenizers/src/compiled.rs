@@ -3,6 +3,7 @@ use std::path::PathBuf;
 use magnus::Value;
 use tk::pipeline;
 use tk::pipeline::DecodeOptions;
+use tk::pipeline::EncodeOptions;
 
 use crate::RbResult;
 use crate::encoding::Encoding;
@@ -12,6 +13,19 @@ use crate::type_hints::TokenIds;
 #[magnus::wrap(class = "Tokenizers::Tokenizer")]
 pub struct CompiledTokenizer {
     pipeline: pipeline::Tokenizer,
+}
+
+impl CompiledTokenizer {
+    fn encode_one(
+        &self,
+        input: RbInput,
+        options: &EncodeOptions,
+    ) -> tk::Result<pipeline::Encoding> {
+        let mut encodings = self.pipeline.encode(input, options).wait()?;
+        Ok(encodings
+            .pop()
+            .expect("a single input encodes to one encoding"))
+    }
 }
 
 impl CompiledTokenizer {
@@ -29,10 +43,7 @@ impl CompiledTokenizer {
         _add_special_tokens: bool,
     ) -> RbResult<Encoding> {
         let options = pipeline::EncodeOptions::default();
-        let mut encodings = self.pipeline.encode(input, &options).wait().unwrap();
-        let encoding = encodings
-            .pop()
-            .expect("a single input encodes to one encoding");
+        let encoding = self.encode_one(input, &options).unwrap();
         Ok(Encoding::from(encoding))
     }
 
