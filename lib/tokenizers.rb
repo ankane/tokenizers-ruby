@@ -48,6 +48,7 @@ require_relative "tokenizers/compiled_tokenizer"
 require_relative "tokenizers/from_pretrained"
 require_relative "tokenizers/padding"
 require_relative "tokenizers/tokenizer"
+require_relative "tokenizers/truncation"
 require_relative "tokenizers/version"
 
 module Tokenizers

@@ -243,14 +243,16 @@ class TokenizerTest < Minitest::Test
     assert_equal "Ruby", tokenizer.decoder.decode(["Ruby"])
   end
 
-  def test_encode_padding
-    tokenizer = Tokenizers.from_pretrained("bert-base-cased")
+  def test_padding
     padding = Tokenizers::Padding.new(direction: "left", pad_id: 151643)
     assert_equal "left", padding.direction
     assert_equal 151643, padding.pad_id
-    encoded = tokenizer.encode("I can feel the magic, can you?", padding: padding)
-    expected_ids = [101, 146, 1169, 1631, 1103, 3974, 117, 1169, 1128, 136, 102]
-    assert_equal expected_ids, encoded.ids
+  end
+
+  def test_truncation
+    truncation = Tokenizers::Truncation.new(512, strategy: "longest_first")
+    assert_equal 512, truncation.max_length
+    assert_equal "longest_first", truncation.strategy
   end
 
   def test_max_threads

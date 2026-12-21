@@ -14,7 +14,7 @@ use magnus::{Error, Ruby, function, method, prelude::*};
 use crate::added_token::AddedToken;
 use crate::compiled::CompiledTokenizer;
 use crate::encoding::Encoding;
-use crate::options::Padding;
+use crate::options::{Padding, Truncation};
 use crate::parallelism::{get_max_threads, set_max_threads};
 use crate::tokenizer::Tokenizer;
 
@@ -65,7 +65,11 @@ fn init(ruby: &Ruby) -> RbResult<()> {
         method!(Padding::pad_to_multiple_of, 0),
     )?;
 
-    let _class = module.define_class("Truncation", ruby.class_object())?;
+    let class = module.define_class("Truncation", ruby.class_object())?;
+    class.define_singleton_method("_new", function!(Truncation::new, 3))?;
+    class.define_method("max_length", method!(Truncation::max_length, 0))?;
+    class.define_method("strategy", method!(Truncation::strategy, 0))?;
+    class.define_method("direction", method!(Truncation::direction, 0))?;
 
     let class = module.define_class("Tokenizer", ruby.class_object())?;
     class.define_singleton_method("from_file", function!(Tokenizer::from_file, 1))?;
