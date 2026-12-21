@@ -256,4 +256,8 @@ class TokenizerTest < Minitest::Test
 
     assert_equal "Ruby", tokenizer.decoder.decode(["Ruby"])
   end
+
+  def test_max_threads
+    assert_kind_of Integer, Tokenizers.max_threads
+  end
 end

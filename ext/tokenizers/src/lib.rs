@@ -4,6 +4,7 @@ mod encoding;
 mod error;
 mod input;
 mod options;
+mod parallelism;
 mod ruby;
 mod tokenizer;
 mod type_hints;
@@ -13,6 +14,7 @@ use magnus::{Error, Ruby, function, method, prelude::*};
 use crate::added_token::AddedToken;
 use crate::compiled::CompiledTokenizer;
 use crate::encoding::Encoding;
+use crate::parallelism::{get_max_threads, set_max_threads};
 use crate::tokenizer::Tokenizer;
 
 type RbResult<T> = Result<T, Error>;
@@ -20,6 +22,8 @@ type RbResult<T> = Result<T, Error>;
 #[magnus::init(name = "tokenizers")]
 fn init(ruby: &Ruby) -> RbResult<()> {
     let module = ruby.define_module("Tokenizers")?;
+    module.define_singleton_method("max_threads", function!(get_max_threads, 0))?;
+    module.define_singleton_method("max_threads=", function!(set_max_threads, 1))?;
 
     let class = module.define_class("AddedToken", ruby.class_object())?;
     class.define_singleton_method("_new", function!(AddedToken::new, 7))?;
