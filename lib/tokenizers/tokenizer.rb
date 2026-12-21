@@ -26,6 +26,10 @@ module Tokenizers
       _decode(ids, skip_special_tokens)
     end
 
+    def decode_tokens(ids, skip_special_tokens: true)
+      _decode_tokens(ids, skip_special_tokens)
+    end
+
     def enable_padding(**options)
       _enable_padding(options)
     end
