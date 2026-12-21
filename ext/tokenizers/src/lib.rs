@@ -40,6 +40,8 @@ fn init(ruby: &Ruby) -> RbResult<()> {
 
     let class = module.define_class("Encoding", ruby.class_object())?;
     class.define_method("ids", method!(Encoding::ids, 0))?;
+    class.define_method("type_ids", method!(Encoding::type_ids, 0))?;
+    class.define_method("attention_mask", method!(Encoding::attention_mask, 0))?;
 
     let class = module.define_class("CompiledTokenizer", ruby.class_object())?;
     class.define_method("_encode", method!(CompiledTokenizer::encode, 5))?;
