@@ -55,6 +55,15 @@ fn init(ruby: &Ruby) -> RbResult<()> {
 
     let class = module.define_class("Padding", ruby.class_object())?;
     class.define_singleton_method("_new", function!(Padding::new, 6))?;
+    class.define_method("direction", method!(Padding::direction, 0))?;
+    class.define_method("pad_id", method!(Padding::pad_id, 0))?;
+    class.define_method("pad_type_id", method!(Padding::pad_type_id, 0))?;
+    class.define_method("pad_token", method!(Padding::pad_token, 0))?;
+    class.define_method("length", method!(Padding::length, 0))?;
+    class.define_method(
+        "pad_to_multiple_of",
+        method!(Padding::pad_to_multiple_of, 0),
+    )?;
 
     let _class = module.define_class("Truncation", ruby.class_object())?;
 
