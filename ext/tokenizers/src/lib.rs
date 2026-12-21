@@ -1,5 +1,6 @@
 mod added_token;
 mod compiled;
+mod decode_stream;
 mod encoding;
 mod error;
 mod input;
@@ -13,6 +14,7 @@ use magnus::{Error, Ruby, function, method, prelude::*};
 
 use crate::added_token::AddedToken;
 use crate::compiled::CompiledTokenizer;
+use crate::decode_stream::DecodeStream;
 use crate::encoding::Encoding;
 use crate::options::{Padding, Truncation};
 use crate::parallelism::{get_max_threads, set_max_threads};
@@ -48,6 +50,10 @@ fn init(ruby: &Ruby) -> RbResult<()> {
         "_decode_tokens",
         method!(CompiledTokenizer::decode_tokens, 2),
     )?;
+    class.define_method(
+        "_decode_stream",
+        method!(CompiledTokenizer::decode_stream, 2),
+    )?;
     class.define_method("_vocab", method!(CompiledTokenizer::get_vocab, 1))?;
     class.define_method("_vocab_size", method!(CompiledTokenizer::get_vocab_size, 1))?;
     class.define_method("token_to_id", method!(CompiledTokenizer::token_to_id, 1))?;
@@ -73,6 +79,10 @@ fn init(ruby: &Ruby) -> RbResult<()> {
 
     let class = module.define_class("Tokenizer", ruby.class_object())?;
     class.define_singleton_method("from_file", function!(Tokenizer::from_file, 1))?;
+
+    let decoders = module.define_module("Decoders")?;
+    let class = decoders.define_class("DecodeStream", ruby.class_object())?;
+    class.define_method("step", method!(DecodeStream::step, 1))?;
 
     Ok(())
 }

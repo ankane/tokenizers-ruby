@@ -20,6 +20,10 @@ module Tokenizers
       _decode_tokens(ids, skip_special_tokens)
     end
 
+    def decode_stream(ids = nil, skip_special_tokens: true)
+      _decode_stream(ids, skip_special_tokens)
+    end
+
     def vocab(with_added_tokens: true)
       _vocab(with_added_tokens)
     end

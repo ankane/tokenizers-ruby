@@ -10,6 +10,7 @@ use tk::pipeline::Input;
 use tk::pipeline::Inputs;
 
 use crate::RbResult;
+use crate::decode_stream::DecodeStream;
 use crate::encoding::Encoding;
 use crate::error::err;
 use crate::input::RbInput;
@@ -139,6 +140,10 @@ impl CompiledTokenizer {
         let ids = ids.as_slice();
         let options = DecodeOptions::default().with_skip_special_tokens(skip_special_tokens);
         Ok(rb.detach(|| self_.pipeline.decode_tokens(ids, &options)))
+    }
+
+    pub fn decode_stream(&self, ids: Option<TokenIds>, skip_special_tokens: bool) -> DecodeStream {
+        DecodeStream::from_parts(self.pipeline.clone(), ids, skip_special_tokens)
     }
 
     pub fn get_vocab(rb: &Ruby, self_: &Self, with_added_tokens: bool) -> HashMap<String, u32> {

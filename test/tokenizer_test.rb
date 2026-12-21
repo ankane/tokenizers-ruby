@@ -255,6 +255,14 @@ class TokenizerTest < Minitest::Test
     assert_equal "longest_first", truncation.strategy
   end
 
+  def test_decode_stream
+    compiled = Tokenizers.from_pretrained("bert-base-cased")
+    ids = compiled.encode("I can feel the magic, can you?").ids
+    stream = compiled.decode_stream(skip_special_tokens: true)
+    expected_tokens = [nil, "I", " can", " feel", " the", " magic", ",", " can", " you", "?", nil]
+    assert_equal expected_tokens, ids.map { |id| stream.step(id) }
+  end
+
   def test_max_threads
     assert_kind_of Integer, Tokenizers.max_threads
   end
