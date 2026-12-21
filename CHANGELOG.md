@@ -1,6 +1,7 @@
 ## 0.8.0 (unreleased)
 
 - Updated Tokenizers to 1.0.0
+- Dropped support for editing tokenizers
 
 ## 0.7.0 (2026-04-27)
 
