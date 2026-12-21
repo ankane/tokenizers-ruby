@@ -24,7 +24,6 @@ Encode
 
 ```ruby
 encoded = tokenizer.encode("I can feel the magic, can you?")
-encoded.tokens
 encoded.ids
 ```
 
@@ -33,48 +32,6 @@ Decode
 ```ruby
 tokenizer.decode(ids)
 ```
-
-## Training
-
-Create a tokenizer
-
-```ruby
-tokenizer = Tokenizers::Tokenizer.new(Tokenizers::Models::BPE.new(unk_token: "[UNK]"))
-```
-
-Set the pre-tokenizer
-
-```ruby
-tokenizer.pre_tokenizer = Tokenizers::PreTokenizers::Whitespace.new
-```
-
-Train the tokenizer ([example data](https://huggingface.co/docs/tokenizers/quicktour#build-a-tokenizer-from-scratch))
-
-```ruby
-trainer = Tokenizers::Trainers::BpeTrainer.new(special_tokens: ["[UNK]", "[CLS]", "[SEP]", "[PAD]", "[MASK]"])
-tokenizer.train(["wiki.train.raw", "wiki.valid.raw", "wiki.test.raw"], trainer)
-```
-
-Encode
-
-```ruby
-output = tokenizer.encode("Hello, y'all! How are you 😁 ?")
-output.tokens
-```
-
-Save the tokenizer to a file
-
-```ruby
-tokenizer.save("tokenizer.json")
-```
-
-Load a tokenizer from a file
-
-```ruby
-tokenizer = Tokenizers.from_file("tokenizer.json")
-```
-
-Check out the [Quicktour](https://huggingface.co/docs/tokenizers/quicktour) and equivalent [Ruby code](https://github.com/ankane/tokenizers-ruby/blob/master/test/quicktour_test.rb#L8) for more info
 
 ## API
 
