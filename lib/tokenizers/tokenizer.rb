@@ -14,12 +14,8 @@ module Tokenizers
       _encode(sequence, add_special_tokens, encode_special_tokens, padding, truncation)
     end
 
-    def encode_batch(input, is_pretokenized: false, add_special_tokens: true)
-      _encode_batch(input, is_pretokenized, add_special_tokens)
-    end
-
-    def encode_batch_fast(input, is_pretokenized: false, add_special_tokens: true)
-      _encode_batch_fast(input, is_pretokenized, add_special_tokens)
+    def encode_batch(input, add_special_tokens: true, encode_special_tokens: false, padding: nil, truncation: nil)
+      _encode_batch(input, add_special_tokens, encode_special_tokens, padding, truncation)
     end
 
     def decode(ids, skip_special_tokens: true)
