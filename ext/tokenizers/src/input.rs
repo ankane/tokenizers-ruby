@@ -26,7 +26,11 @@ impl From<RbInput> for Inputs {
 
 impl TryConvert for RbInput {
     fn try_convert(ob: Value) -> RbResult<Self> {
-        Ok(Self::Single(String::try_convert(ob)?))
+        if let Ok(pair) = <[String; 2]>::try_convert(ob) {
+            Ok(Self::Pair(pair))
+        } else {
+            Ok(Self::Single(String::try_convert(ob)?))
+        }
     }
 }
 
