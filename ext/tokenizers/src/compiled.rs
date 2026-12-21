@@ -1,6 +1,8 @@
 use std::collections::HashMap;
 
-use magnus::{RArray, Ruby, Value};
+use magnus::{RArray, Ruby};
+use tk::PaddingParams;
+use tk::TruncationParams;
 use tk::pipeline;
 use tk::pipeline::DecodeOptions;
 use tk::pipeline::EncodeOptions;
@@ -11,6 +13,7 @@ use crate::RbResult;
 use crate::encoding::Encoding;
 use crate::error::err;
 use crate::input::RbInput;
+use crate::options::OverrideSentinel;
 use crate::ruby::GvlExt;
 use crate::type_hints::TokenIds;
 
@@ -36,14 +39,14 @@ impl CompiledTokenizer {
 fn encode_options(
     add_special_tokens: bool,
     encode_special_tokens: bool,
-    _padding: Value,
-    _truncation: Value,
+    padding: OverrideSentinel<PaddingParams>,
+    truncation: OverrideSentinel<TruncationParams>,
 ) -> EncodeOptions {
     let mut options = EncodeOptions::default();
     options.add_special_tokens = add_special_tokens;
     options.encode_special_tokens = encode_special_tokens;
-    // options.padding = padding.into();
-    // options.truncation = truncation.into();
+    options.padding = padding.into();
+    options.truncation = truncation.into();
     options
 }
 
@@ -54,8 +57,8 @@ impl CompiledTokenizer {
         input: RbInput,
         add_special_tokens: bool,
         encode_special_tokens: bool,
-        padding: Value,
-        truncation: Value,
+        padding: OverrideSentinel<PaddingParams>,
+        truncation: OverrideSentinel<TruncationParams>,
     ) -> RbResult<Encoding> {
         let options = encode_options(
             add_special_tokens,
@@ -75,8 +78,8 @@ impl CompiledTokenizer {
         input: RbInput,
         add_special_tokens: bool,
         encode_special_tokens: bool,
-        padding: Value,
-        truncation: Value,
+        padding: OverrideSentinel<PaddingParams>,
+        truncation: OverrideSentinel<TruncationParams>,
     ) -> RbResult<Vec<String>> {
         let options = encode_options(
             add_special_tokens,
@@ -99,8 +102,8 @@ impl CompiledTokenizer {
         inputs: Vec<RbInput>,
         add_special_tokens: bool,
         encode_special_tokens: bool,
-        padding: Value,
-        truncation: Value,
+        padding: OverrideSentinel<PaddingParams>,
+        truncation: OverrideSentinel<TruncationParams>,
     ) -> RbResult<RArray> {
         let options = encode_options(
             add_special_tokens,
