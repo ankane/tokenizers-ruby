@@ -3,6 +3,7 @@ require_relative "test_helper"
 class TokenizerTest < Minitest::Test
   def test_from_pretrained_bert
     tokenizer = Tokenizers.from_pretrained("bert-base-cased").compile
+    p tokenizer.decoder
 
     # encode
     encoded = tokenizer.encode("I can feel the magic, can you?")

@@ -16,7 +16,6 @@ use magnus::{Error, Ruby, function, method, prelude::*};
 
 use crate::added_token::AddedToken;
 use crate::compiled::CompiledTokenizer;
-use crate::components::decoders::Decoder;
 use crate::decode_stream::DecodeStream;
 use crate::encoding::Encoding;
 use crate::options::{Padding, Truncation};
@@ -99,8 +98,7 @@ fn init(ruby: &Ruby) -> RbResult<()> {
     let class = decoders.define_class("DecodeStream", ruby.class_object())?;
     class.define_method("step", method!(DecodeStream::step, 1))?;
 
-    let class = decoders.define_class("Decoder", ruby.class_object())?;
-    class.define_method("decode", method!(Decoder::decode, 1))?;
+    crate::components::decoders::init(&decoders)?;
 
     Ok(())
 }
