@@ -11,6 +11,7 @@ use tk::pipeline::Inputs;
 
 use crate::RbResult;
 use crate::added_token::AddedToken;
+use crate::components::decoders::Decoder;
 use crate::decode_stream::DecodeStream;
 use crate::encoding::Encoding;
 use crate::error::err;
@@ -172,5 +173,13 @@ impl CompiledTokenizer {
 
     pub fn id_to_token(&self, id: u32) -> Option<String> {
         self.pipeline.id_to_token(id)
+    }
+}
+
+impl CompiledTokenizer {
+    pub fn get_decoder(&self) -> Option<Decoder> {
+        self.pipeline
+            .get_decoder()
+            .map(|v| Decoder { decoder: v.clone() })
     }
 }
