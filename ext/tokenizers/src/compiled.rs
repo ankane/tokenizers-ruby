@@ -12,6 +12,7 @@ use tk::pipeline::Inputs;
 use crate::RbResult;
 use crate::added_token::AddedToken;
 use crate::components::decoders::Decoder;
+use crate::components::normalizers::Normalizer;
 use crate::decode_stream::DecodeStream;
 use crate::encoding::Encoding;
 use crate::error::err;
@@ -181,5 +182,17 @@ impl CompiledTokenizer {
         self.pipeline
             .get_decoder()
             .map(|v| Decoder { decoder: v.clone() })
+    }
+
+    pub fn get_normalizers(rb: &Ruby, self_: &Self) -> RArray {
+        rb.ary_from_iter(
+            self_
+                .pipeline
+                .get_normalizers()
+                .into_iter()
+                .map(|v| Normalizer {
+                    normalizer: v.clone(),
+                }),
+        )
     }
 }

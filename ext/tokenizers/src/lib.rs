@@ -67,6 +67,10 @@ fn init(ruby: &Ruby) -> RbResult<()> {
     class.define_method("id_to_token", method!(CompiledTokenizer::id_to_token, 1))?;
 
     class.define_method("decoder", method!(CompiledTokenizer::get_decoder, 0))?;
+    class.define_method(
+        "normalizers",
+        method!(CompiledTokenizer::get_normalizers, 0),
+    )?;
 
     let class = module.define_class("Padding", ruby.class_object())?;
     class.define_singleton_method("_new", function!(Padding::new, 6))?;
@@ -99,6 +103,10 @@ fn init(ruby: &Ruby) -> RbResult<()> {
     class.define_method("step", method!(DecodeStream::step, 1))?;
 
     crate::components::decoders::init(&decoders)?;
+
+    let normalizers = module.define_module("Normalizers")?;
+
+    crate::components::normalizers::init(&normalizers)?;
 
     Ok(())
 }
