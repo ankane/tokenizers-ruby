@@ -19,6 +19,23 @@ impl Decoder {
     }
 }
 
+macro_rules! getter {
+    ($self: ident, $variant: ident, $($name: tt)+) => {{
+        let decoder = &$self.decoder;
+        if let &tk::decoders::Decoder::$variant(ref dec) = decoder {
+            dec.$($name)+
+        } else {
+            unreachable!()
+        }
+    }};
+}
+
+impl Decoder {
+    pub fn word_piece_get_prefix(&self) -> String {
+        getter!(self, WordPiece, prefix.clone())
+    }
+}
+
 static TOKENIZERS: Lazy<RModule> =
     Lazy::new(|ruby| ruby.class_object().const_get("Tokenizers").unwrap());
 
@@ -108,7 +125,8 @@ pub fn init(module: &RModule) -> RbResult<()> {
     let decoder = module.define_class("Decoder", ruby.class_object())?;
     decoder.define_method("decode", method!(Decoder::decode, 1))?;
 
-    let _class = module.define_class("WordPiece", decoder)?;
+    let class = module.define_class("WordPiece", decoder)?;
+    class.define_method("prefix", method!(Decoder::word_piece_get_prefix, 0))?;
 
     Ok(())
 }
