@@ -38,9 +38,7 @@ impl Tokenizer {
     }
 
     pub fn compile(&self) -> RbResult<CompiledTokenizer> {
-        Ok(CompiledTokenizer {
-            pipeline: tk::from_json(&self.spec).unwrap(),
-        })
+        CompiledTokenizer::new(tk::from_json(&self.spec).map_err(err)?)
     }
 }
 

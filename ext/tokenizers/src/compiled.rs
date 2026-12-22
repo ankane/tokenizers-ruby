@@ -21,11 +21,14 @@ use crate::type_hints::TokenIds;
 
 #[magnus::wrap(class = "Tokenizers::CompiledTokenizer")]
 pub struct CompiledTokenizer {
-    // TODO remove pub
-    pub pipeline: pipeline::Tokenizer,
+    pipeline: pipeline::Tokenizer,
 }
 
 impl CompiledTokenizer {
+    pub(crate) fn new(pipeline: pipeline::Tokenizer) -> RbResult<Self> {
+        Ok(Self { pipeline })
+    }
+
     fn encode_one(
         &self,
         input: RbInput,
