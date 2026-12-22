@@ -56,6 +56,15 @@ impl Encoding {
                 .copied(),
         )
     }
+
+    pub fn inspect(rb: &Ruby, self_: &Self) -> String {
+        format!(
+            "#<Tokenizers::Encoding ids={:?}, type_ids={:?}, attention_mask={:?}>",
+            Self::ids(rb, self_),
+            Self::type_ids(rb, self_),
+            Self::attention_mask(rb, self_)
+        )
+    }
 }
 
 fn bytes_slice_to_u32(slice: &[u8]) -> Vec<u32> {
