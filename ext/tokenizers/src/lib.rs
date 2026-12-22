@@ -6,6 +6,7 @@ mod error;
 mod input;
 mod options;
 mod parallelism;
+mod repr;
 mod ruby;
 mod tokenizer;
 mod type_hints;
@@ -37,6 +38,7 @@ fn init(ruby: &Ruby) -> RbResult<()> {
     class.define_method("normalized", method!(AddedToken::normalized, 0))?;
     class.define_method("special", method!(AddedToken::special, 0))?;
     class.define_method("control", method!(AddedToken::control, 0))?;
+    class.define_method("inspect", method!(AddedToken::inspect, 0))?;
 
     let class = module.define_class("Encoding", ruby.class_object())?;
     class.define_method("ids", method!(Encoding::ids, 0))?;

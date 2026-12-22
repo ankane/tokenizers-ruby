@@ -1,5 +1,7 @@
 use tk::vocab::AddedToken as CoreAddedToken;
 
+use crate::repr;
+
 #[magnus::wrap(class = "Tokenizers::AddedToken")]
 pub struct AddedToken(CoreAddedToken);
 
@@ -56,5 +58,9 @@ impl AddedToken {
 
     pub fn control(&self) -> bool {
         self.0.control
+    }
+
+    pub fn inspect(&self) -> String {
+        repr::added_token(&self.0)
     }
 }
