@@ -821,7 +821,7 @@ dependencies = [
 
 [[package]]
 name = "tokenizers-ruby"
-version = "0.7.0"
+version = "0.7.1"
 dependencies = [
  "ahash",
  "magnus",
