@@ -1,6 +1,7 @@
 ## 0.7.1 (unreleased)
 
 - Updated Tokenizers to 0.23.2
+- Added support for Ruby 4.1
 
 ## 0.7.0 (2026-04-27)
 
