@@ -19,7 +19,6 @@ use super::models::RbModel;
 use super::normalizers::RbNormalizer;
 use super::pre_tokenizers::RbPreTokenizer;
 use super::processors::RbPostProcessor;
-use super::ruby::GvlExt;
 use super::trainers::RbTrainer;
 use super::{RbError, RbResult};
 
@@ -557,13 +556,13 @@ impl RbTokenizer {
                 Ok(input)
             })
             .collect::<RbResult<Vec<tk::EncodeInput>>>()?;
-        ruby.detach(|| {
+        ruby.call_without_gvl(|| {
             rb_self
                 .tokenizer
                 .read()
                 .unwrap()
                 .encode_batch_char_offsets(input, add_special_tokens)
-        })
+        })?
         .map(|encodings| ruby.ary_from_iter(encodings.into_iter().map(Into::<RbEncoding>::into)))
         .map_err(RbError::from)
     }
@@ -584,13 +583,13 @@ impl RbTokenizer {
             };
             items.push(item);
         }
-        ruby.detach(|| {
+        ruby.call_without_gvl(|| {
             rb_self
                 .tokenizer
                 .read()
                 .unwrap()
                 .encode_batch_fast(items, add_special_tokens)
-        })
+        })?
         .map(|encodings| ruby.ary_from_iter(encodings.into_iter().map(Into::<RbEncoding>::into)))
         .map_err(RbError::from)
     }
@@ -607,14 +606,14 @@ impl RbTokenizer {
         sequences: Vec<Vec<u32>>,
         skip_special_tokens: bool,
     ) -> RbResult<Vec<String>> {
-        ruby.detach(|| {
+        ruby.call_without_gvl(|| {
             let slices = sequences.iter().map(|v| &v[..]).collect::<Vec<&[u32]>>();
             rb_self
                 .tokenizer
                 .read()
                 .unwrap()
                 .decode_batch(&slices, skip_special_tokens)
-        })
+        })?
         .map_err(RbError::from)
     }
 
